@@ -156,6 +156,14 @@ def rows_from_lines(body: list[str]) -> list[dict]:
     return rows
 
 
+def daoisopen_pdf_name(local_name: str) -> str:
+    """DaoIsOpen hosts CC1.pdf–CC9.pdf without a leading zero."""
+    m = re.match(r"^CC0*(\d+)\.pdf$", local_name, re.I)
+    if m:
+        return f"CC{int(m.group(1))}.pdf"
+    return local_name
+
+
 def render_markdown(
     pdf_name: str,
     chapter_num: int,
@@ -166,11 +174,12 @@ def render_markdown(
     title = f"Dao De Jing — Chapter {chapter_num}"
     if chapter_note:
         title += f" ({chapter_note})"
+    remote_pdf = daoisopen_pdf_name(pdf_name)
     lines = [
         f"# {title}",
         "",
         f"English glosses per character from the comparison chart "
-        f"([{pdf_name}](http://www.daoisopen.com/downloads/{pdf_name})).",
+        f"([{pdf_name}](http://www.daoisopen.com/downloads/{remote_pdf})).",
         "",
         "Dictionary: [CC-CEDICT](https://cc-cedict.org/) (character senses; "
         "classical usage may differ). Manuscript columns: "
